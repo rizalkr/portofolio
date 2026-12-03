@@ -1,4 +1,4 @@
-export type ProjectCategory = "web-backend" | "data-analytics";
+export type ProjectCategory = "ai-systems" | "fullstack-web" | "data-analytics";
 
 export type ProjectOriginType =
   | "open-source"
@@ -46,9 +46,78 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "workloop",
+    title: "Workloop: AI-Integrated Task & Revision Workspace",
+    category: "fullstack-web",
+    origin: { type: "product" },
+    summary:
+      "API-first personal todo, recurring schedule, and versioned deliverable revision app with a Human-in-the-Loop AI assistant (Draft Approval Cards + BYOK), zero-login stakeholder portals, and direct Cloudflare R2 attachments.",
+    description:
+      "Workloop is a bilingual (Indonesian & English) AI-integrated todo, recurring schedule, and versioned deliverable revision workspace built with Next.js 15 App Router, React 19, Drizzle ORM, and PostgreSQL/Supabase across 17 tables (RLS and versioned migrations) and 44 route files (66 REST/SSE /api/v1/* endpoints) with scoped wl_live_ API keys and Zero-Config Preview Mode. External collaborators submit intake or review deliverables through zero-login portals (/p/[token] and /r/[token]) protected by SHA-256 token digests, scrypt-hashed PINs, fail-closed 12-hour HMAC-SHA256 HttpOnly cookies, and hybrid Upstash Redis/in-memory rate limiting. Browser uploads stream directly to private Cloudflare R2 via presigned URLs (HeadObject verified with cron cleanup), paired with pg_cron recurring schedules, multi-channel notifications (in-app, FCM HTTP v1, Resend/Brevo), and a streaming SSE AI Drawer powered by Workloop AI Service or AES-256-GCM encrypted BYOK providers where every write tool renders an editable Draft Confirmation Card before mutating database state.",
+    tech: [
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "Drizzle ORM",
+      "PostgreSQL / Supabase",
+      "Cloudflare R2",
+      "SSE Streaming AI",
+      "AES-256-GCM BYOK",
+      "Upstash Redis",
+    ],
+    metrics: [
+      { label: "API & Schema", value: "66 Endpoints / 17 Tables" },
+      { label: "AI Assistant", value: "Draft Approval + BYOK" },
+      { label: "Review Portals", value: "Zero-Login + R2 Direct" },
+    ],
+    role: "Full-stack & AI Systems Engineer",
+    year: "2026",
+    status: "production",
+    repoUrl: "https://github.com/rizalkr/workloop",
+    blogLink: {
+      label: "Read Part 1: Full-stack Architecture",
+      href: "/blog/workloop-part-1-architecture",
+    },
+  },
+  {
+    slug: "workloop-ai-service",
+    title: "Workloop AI Service: Multi-LoRA Tool-Calling Engine",
+    category: "ai-systems",
+    origin: { type: "open-source" },
+    summary:
+      "QLoRA-tuned Qwen2.5-7B-Instruct tool-calling engine serving 3 domain adapters (workloop, kosera, portfolio) on one base model with 6 Human-in-the-Loop tools, 97.81% held-out pass rate, and an OOD-driven SFT feedback flywheel.",
+    description:
+      "A domain-specialized LLM inference and fine-tuning engine built on Qwen2.5-7B-Instruct using 4-bit QLoRA (r=16, lora_alpha=32, 2 epochs on NVIDIA L4, best_eval_loss 0.1317 at checkpoint-80) over 750 leakage-free multi-turn conversations (630 train / 60 val / 60 test, seed 42, UTC+7) across 9 categories. Six structured tools enforce strict Human-in-the-Loop safety: 3 read tools execute directly while 3 write-draft tools return Confirmation Cards rather than unconfirmed database writes. Adapters remain unmerged so FastAPI or persistent vLLM (--enable-lora --tool-call-parser hermes) serves workloop, kosera, and portfolio from one shared base model in VRAM behind a stateful SSE <tool_call> prefix filter. Evaluated via HF transformers + peft to eliminate Unsloth's inference token-duplication bug, lifting held-out pass rate from 60.58% to 97.81% (+37.23%) with 100% tool validity, 100% groundedness, and 0% glitches across 137 probes, while a 26-prompt unseen OOD WhatsApp-style benchmark (89.47% tool validity, 70.37% param extraction, 96.15% groundedness) motivates the ai_feedback -> sft_v2 retraining flywheel.",
+    tech: [
+      "Qwen2.5-7B (QLoRA)",
+      "PyTorch / PEFT",
+      "Unsloth / TRL",
+      "vLLM Multi-LoRA",
+      "FastAPI",
+      "SSE Streaming",
+      "Hermes Tool-Calling",
+      "Hugging Face",
+      "Python 3",
+    ],
+    metrics: [
+      { label: "Held-Out Eval", value: "97.81% Pass" },
+      { label: "Tool & Grounding", value: "100% Valid" },
+      { label: "Multi-LoRA", value: "3 Adapters / 1 Base" },
+    ],
+    role: "AI Systems Engineer",
+    year: "2026",
+    status: "production",
+    repoUrl: "https://github.com/rizalkr/workloop-ai-service",
+    blogLink: {
+      label: "Read Part 2: QLoRA & Multi-LoRA",
+      href: "/blog/workloop-part-2-multilora-ai",
+    },
+  },
+  {
     slug: "agy-setup",
     title: "AGY-SETUP: Context Engineering & Orchestrator Suite",
-    category: "web-backend",
+    category: "ai-systems",
     origin: { type: "open-source" },
     summary:
       "Cross-platform orchestration toolkit for Google Antigravity pairing Argon/Neon planners with Hydrogen executors across 6 presets, a stateful Context Guardian hook, and a 19-skill lazy router.",
@@ -81,7 +150,7 @@ export const projects: Project[] = [
   {
     slug: "meko-standards-guard",
     title: "Meko Standards Guard: Cross-Agent Governance Suite",
-    category: "web-backend",
+    category: "ai-systems",
     origin: { type: "hackathon", detail: "ContextCon" },
     summary:
       "Governed institutional memory and deterministic AST/PII guardrails backed by YugabyteDB Meko, sharing human-approved engineering invariants across Cursor, OpenCode, Codex, and Claude Code.",
@@ -112,7 +181,7 @@ export const projects: Project[] = [
   {
     slug: "kosera",
     title: "KOSERA: AI-Powered Property Search Engine",
-    category: "web-backend",
+    category: "ai-systems",
     origin: { type: "research" },
     summary:
       "Hybrid AI boarding-house search engine pairing a QLoRA-tuned Qwen2.5-7B-Instruct assistant with MiniLM-L12-v2 384d embeddings and pgvector HNSW across 7,000 indexed listings.",
@@ -147,7 +216,7 @@ export const projects: Project[] = [
   {
     slug: "titipyuk",
     title: "TitipYuk Semarang",
-    category: "web-backend",
+    category: "fullstack-web",
     origin: { type: "product" },
     summary:
       "Luggage storage booking platform built on Next.js 14 and Supabase featuring bcrypt-hashed Email OTP verification and a domain-scoped streaming AI assistant.",
@@ -177,7 +246,7 @@ export const projects: Project[] = [
   {
     slug: "krz-digishop",
     title: "KRZ DIGISHOP",
-    category: "web-backend",
+    category: "fullstack-web",
     origin: { type: "product" },
     summary:
       "Zero-JS Astro.js storefront for AI software and VPN subscriptions engineered with scoped CSS, category filtering, and instant static asset delivery.",

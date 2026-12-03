@@ -5,12 +5,14 @@ import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { mdxComponents } from "@/components/mdx-components";
+import { SeriesChapterSwitcher } from "@/components/series-chapter-switcher";
 import { PageAtmosphere, SiteFooter, SubpageHeader } from "@/components/theme-toggle";
 import {
   formatBlogDate,
   getAllPostSlugs,
   getPostBySlug,
   getSeriesNavigation,
+  getSeriesPosts,
 } from "@/lib/blog";
 
 type Props = {
@@ -55,6 +57,13 @@ export default async function BlogPostPage({ params }: Props) {
   });
 
   const { prev, next } = getSeriesNavigation(post);
+  const seriesPosts = post.series ? getSeriesPosts(post.series) : [];
+  const isMultiPartSeries = seriesPosts.length > 1;
+  const chapterItems = seriesPosts.map((chapter) => ({
+    slug: chapter.slug,
+    title: chapter.title,
+    part: chapter.part,
+  }));
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#F4F1EA] text-[#1C1A17] transition-colors duration-300 selection:bg-indigo-600/15 selection:text-indigo-900 dark:bg-zinc-950 dark:text-zinc-100">
@@ -69,12 +78,14 @@ export default async function BlogPostPage({ params }: Props) {
               {post.series && (
                 <span className="inline-flex items-center gap-1.5 rounded-md border border-indigo-600/20 bg-indigo-500/[0.07] px-2.5 py-0.5 font-mono text-[11px] text-[#4338CA] dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300">
                   <span>{post.series}</span>
-                  {typeof post.part === "number" && (
+                  {isMultiPartSeries && typeof post.part === "number" && (
                     <>
                       <span aria-hidden className="opacity-50">
                         ·
                       </span>
-                      <span>Part {post.part}</span>
+                      <span>
+                        Part {post.part} of {seriesPosts.length}
+                      </span>
                     </>
                   )}
                 </span>
@@ -104,10 +115,18 @@ export default async function BlogPostPage({ params }: Props) {
           <div>{content}</div>
         </article>
 
+        {post.series && isMultiPartSeries && (
+          <SeriesChapterSwitcher
+            seriesName={post.series}
+            currentSlug={post.slug}
+            chapters={chapterItems}
+          />
+        )}
+
         {(prev || next) && (
           <nav
             aria-label="Series navigation"
-            className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2"
+            className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2"
           >
             {prev && (
               <Link

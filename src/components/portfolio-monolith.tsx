@@ -37,6 +37,7 @@ export interface PortfolioBlogItem {
   formattedDate: string;
   series?: string;
   part?: number;
+  partCount?: number;
 }
 
 interface PortfolioMonolithProps {
@@ -75,12 +76,14 @@ export function PortfolioMonolith({
   const [hoveredProject, setHoveredProject] = useState<string | null>(null);
   const [hoveredPost, setHoveredPost] = useState<string | null>(null);
 
-  const backendCount = projects.filter((p) => p.category === "web-backend").length;
+  const aiCount = projects.filter((p) => p.category === "ai-systems").length;
+  const fullstackCount = projects.filter((p) => p.category === "fullstack-web").length;
   const dataCount = projects.filter((p) => p.category === "data-analytics").length;
 
   const tabs: { id: CategoryFilter; label: string; count: number }[] = [
     { id: "all", label: "All", count: projects.length },
-    { id: "web-backend", label: "Backend & AI", count: backendCount },
+    { id: "ai-systems", label: "AI Systems", count: aiCount },
+    { id: "fullstack-web", label: "Full-stack & Web", count: fullstackCount },
     { id: "data-analytics", label: "Data Analytics", count: dataCount },
   ];
 
@@ -415,7 +418,7 @@ export function PortfolioMonolith({
                   role="tablist"
                   aria-label="Filter projects by category"
                   className={cn(
-                    "inline-flex w-fit items-center rounded-lg border p-1",
+                    "inline-flex w-fit flex-wrap items-center rounded-lg border p-1",
                     isDark
                       ? "border-zinc-800/80 bg-zinc-900/50"
                       : "border-[#DDD7CA] bg-[#EAE5DB]/90 shadow-[0_1px_2px_rgba(28,25,23,0.04)_inset]"
@@ -726,12 +729,12 @@ export function PortfolioMonolith({
                               )}
                             >
                               <span>{post.series}</span>
-                              {typeof post.part === "number" && (
+                              {post.partCount && post.partCount > 1 && (
                                 <>
                                   <span aria-hidden className="opacity-50">
                                     ·
                                   </span>
-                                  <span>Part {post.part}</span>
+                                  <span>{post.partCount}-part series</span>
                                 </>
                               )}
                             </span>

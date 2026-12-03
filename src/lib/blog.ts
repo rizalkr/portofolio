@@ -22,6 +22,17 @@ export interface SeriesNavigation {
   next: BlogPostMeta | null;
 }
 
+export interface BlogListingEntry {
+  kind: "series" | "standalone";
+  slug: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  series?: string;
+  partCount: number;
+  parts: BlogPostMeta[];
+}
+
 const BLOG_CONTENT_DIR = path.join(process.cwd(), "content", "blog");
 
 function normalizeDate(value: unknown): string {
@@ -131,6 +142,125 @@ export function getPostBySlug(slug: string): BlogPost | null {
 
 export function getAllPostSlugs(): string[] {
   return getAllPosts().map((post) => post.slug);
+}
+
+export function getSeriesPosts(series: string): BlogPostMeta[] {
+  return getAllPosts()
+    .filter((p) => p.series === series)
+    .sort((a, b) => {
+      const partA = typeof a.part === "number" ? a.part : Number.MAX_SAFE_INTEGER;
+      const partB = typeof b.part === "number" ? b.part : Number.MAX_SAFE_INTEGER;
+      if (partA !== partB) {
+        return partA - partB;
+      }
+      const timeA = Date.parse(a.date);
+      const timeB = Date.parse(b.date);
+      if (!Number.isNaN(timeA) && !Number.isNaN(timeB) && timeA !== timeB) {
+        return timeA - timeB;
+      }
+      return a.title.localeCompare(b.title);
+    });
+}
+
+function compareDateDescThenTitleAsc(
+  a: { date: string; title: string },
+  b: { date: string; title: string }
+): number {
+  const timeA = Date.parse(a.date);
+  const timeB = Date.parse(b.date);
+  const validA = !Number.isNaN(timeA);
+  const validB = !Number.isNaN(timeB);
+
+  if (validA && validB && timeB !== timeA) {
+    return timeB - timeA;
+  }
+  if (validA !== validB) {
+    return validB ? 1 : -1;
+  }
+
+  return a.title.localeCompare(b.title);
+}
+
+export function getGroupedBlogEntries(): BlogListingEntry[] {
+  const allPosts = getAllPosts();
+  const seriesGroups = new Map<string, BlogPostMeta[]>();
+  const standalonePosts: BlogPostMeta[] = [];
+
+  for (const post of allPosts) {
+    if (post.series) {
+      const existing = seriesGroups.get(post.series);
+      if (existing) {
+        existing.push(post);
+      } else {
+        seriesGroups.set(post.series, [post]);
+      }
+    } else {
+      standalonePosts.push(post);
+    }
+  }
+
+  const entries: BlogListingEntry[] = [];
+
+  for (const [seriesName, groupPosts] of seriesGroups.entries()) {
+    const sortedParts = [...groupPosts].sort((a, b) => {
+      const partA = typeof a.part === "number" ? a.part : Number.MAX_SAFE_INTEGER;
+      const partB = typeof b.part === "number" ? b.part : Number.MAX_SAFE_INTEGER;
+      if (partA !== partB) {
+        return partA - partB;
+      }
+      return compareDateDescThenTitleAsc(a, b);
+    });
+
+    if (sortedParts.length > 1) {
+      const primary = sortedParts[0];
+      let latestDate = "";
+      let latestTime = Number.NEGATIVE_INFINITY;
+      for (const part of sortedParts) {
+        const time = Date.parse(part.date);
+        if (!Number.isNaN(time) && time > latestTime) {
+          latestTime = time;
+          latestDate = part.date;
+        }
+      }
+
+      entries.push({
+        kind: "series",
+        slug: primary.slug,
+        title: primary.title,
+        excerpt: primary.excerpt,
+        date: latestDate || primary.date,
+        series: seriesName,
+        partCount: sortedParts.length,
+        parts: sortedParts,
+      });
+    } else {
+      const onlyPost = sortedParts[0];
+      entries.push({
+        kind: "standalone",
+        slug: onlyPost.slug,
+        title: onlyPost.title,
+        excerpt: onlyPost.excerpt,
+        date: onlyPost.date,
+        series: onlyPost.series,
+        partCount: 1,
+        parts: [onlyPost],
+      });
+    }
+  }
+
+  for (const post of standalonePosts) {
+    entries.push({
+      kind: "standalone",
+      slug: post.slug,
+      title: post.title,
+      excerpt: post.excerpt,
+      date: post.date,
+      partCount: 1,
+      parts: [post],
+    });
+  }
+
+  return entries.sort(compareDateDescThenTitleAsc);
 }
 
 export function getSeriesNavigation(post: BlogPostMeta): SeriesNavigation {
