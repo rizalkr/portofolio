@@ -15,9 +15,9 @@ const jetbrainsMono = JetBrains_Mono({
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("rk-theme-v2");document.documentElement.classList.toggle("dark",t==="dark");}catch(e){}})();`;
 
 export const metadata: Metadata = {
-  title: "Rizal Kurnia — Backend, AI Systems & Data Engineer",
+  title: "Rizal Kurnia — Software & Data Analyst",
   description:
-    "Rizal Kurnia builds backend services, semantic search pipelines, and statistical risk engines in Python and TypeScript—cutting token and memory overhead with measurable recall.",
+    "I enjoy turning messy problems into software that actually holds up—spanning web products, AI workflows, and data tools built to be fast, practical, and reliable.",
 };
 
 export default function RootLayout({

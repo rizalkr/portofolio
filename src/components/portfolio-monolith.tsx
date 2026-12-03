@@ -12,6 +12,7 @@ import {
   usePortfolioTheme,
 } from "@/components/theme-toggle";
 import type { ProjectCategory, ProjectOrigin } from "@/lib/projects";
+import { TOTAL_STACK_ITEMS } from "@/lib/stack";
 import { ProjectOriginBadge } from "@/components/project-origin-badge";
 import { cn } from "@/lib/utils";
 
@@ -47,16 +48,6 @@ interface PortfolioMonolithProps {
 }
 
 type CategoryFilter = "all" | ProjectCategory;
-
-const CORE_STACK = [
-  "Python",
-  "TypeScript",
-  "Next.js",
-  "FastAPI",
-  "PostgreSQL",
-  "Drizzle ORM",
-  "Docker",
-];
 
 const SPRING_TAUT = {
   type: "spring" as const,
@@ -157,7 +148,7 @@ export function PortfolioMonolith({
                       isDark ? "text-indigo-400" : "text-[#4338CA]"
                     )}
                   >
-                    &gt; Backend, AI Systems &amp; Data Engineer
+                    &gt; Software &amp; Data Analyst
                   </p>
                 </div>
               </div>
@@ -175,7 +166,7 @@ export function PortfolioMonolith({
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
                 </span>
-                <span>Open to Backend, AI &amp; Data Roles</span>
+                <span>Available</span>
               </div>
 
               {/* Concise Engineering Bio */}
@@ -185,9 +176,9 @@ export function PortfolioMonolith({
                   isDark ? "text-zinc-400" : "text-[#57534A]"
                 )}
               >
-                Building backend services, semantic search pipelines, and statistical risk
-                engines in Python and TypeScript. I ship systems that cut token and memory
-                overhead while keeping latency and recall measurable.
+                I enjoy turning messy problems into software that actually holds up. Whether
+                it’s a web product, an AI workflow, or a data tool, I focus on keeping things
+                fast, practical, and easy to rely on.
               </p>
 
               {/* 3-Column Portfolio Telemetry Strip */}
@@ -266,33 +257,6 @@ export function PortfolioMonolith({
                   >
                     Open Source
                   </p>
-                </div>
-              </div>
-
-              {/* Core Stack */}
-              <div className="space-y-2">
-                <p
-                  className={cn(
-                    "font-mono text-[10px] uppercase tracking-widest",
-                    isDark ? "text-zinc-500" : "text-[#7A7468]"
-                  )}
-                >
-                  Core Stack
-                </p>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {CORE_STACK.map((item) => (
-                    <span
-                      key={item}
-                      className={cn(
-                        "rounded-md border px-2 py-0.5 font-mono text-[11px] transition-colors",
-                        isDark
-                          ? "border-zinc-800/80 bg-zinc-950/50 text-zinc-400"
-                          : "border-[#DDD7CA] bg-[#EFECE4]/90 text-[#4A463E]"
-                      )}
-                    >
-                      {item}
-                    </span>
-                  ))}
                 </div>
               </div>
 
@@ -385,6 +349,25 @@ export function PortfolioMonolith({
                     {totalPosts}
                   </span>
                 </a>
+                <Link
+                  href="/stack"
+                  className={cn(
+                    "flex items-center justify-between rounded-lg px-2.5 py-1.5 transition-colors",
+                    isDark
+                      ? "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100"
+                      : "text-[#57534A] hover:bg-[#EFECE4] hover:text-[#1C1A17]"
+                  )}
+                >
+                  <span>03 // Tech Stack</span>
+                  <span
+                    className={cn(
+                      "text-[11px] tabular-nums",
+                      isDark ? "text-indigo-400" : "text-[#4338CA]"
+                    )}
+                  >
+                    {TOTAL_STACK_ITEMS}
+                  </span>
+                </Link>
               </div>
             </motion.section>
           </aside>

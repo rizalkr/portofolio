@@ -239,6 +239,7 @@ function MobileMenuDrawer({
   }[] = [
     { label: "Projects", href: projectsHref, hint: "01" },
     { label: "Writing", href: writingHref, hint: "02" },
+    { label: "Stack", href: "/stack", hint: "03" },
     { label: "Resume", href: "/resume.pdf", external: true },
     { label: "GitHub", href: "https://github.com/rizalkr", external: true },
   ];
@@ -337,7 +338,7 @@ function MobileMenuDrawer({
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 </span>
-                <span>Open to roles</span>
+                <span>Available</span>
               </span>
             </div>
           </nav>
@@ -397,6 +398,12 @@ export function SiteNavbar({ isDark }: { isDark?: boolean }) {
             >
               Writing
             </a>
+            <Link
+              href="/stack"
+              className={cn("font-mono text-xs transition-colors", linkClass)}
+            >
+              Stack
+            </Link>
             <a
               href="/resume.pdf"
               target="_blank"
@@ -477,6 +484,12 @@ export function SubpageHeader({
               className="transition-colors hover:text-[#1C1A17] dark:hover:text-zinc-100"
             >
               Writing
+            </Link>
+            <Link
+              href="/stack"
+              className="transition-colors hover:text-[#1C1A17] dark:hover:text-zinc-100"
+            >
+              Stack
             </Link>
             <a
               href="/resume.pdf"
@@ -582,7 +595,7 @@ export function SiteFooter({
           {variant === "full" && (
             <>
               <p className={cn("font-mono text-xs leading-relaxed", bodyClass)}>
-                Backend, AI Systems &amp; Data Engineer
+                Software &amp; Data Analyst
               </p>
 
               <div
@@ -595,7 +608,7 @@ export function SiteFooter({
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
                 </span>
-                <span>Open to Backend, AI &amp; Data Roles</span>
+                <span>Available</span>
               </div>
             </>
           )}
@@ -616,6 +629,11 @@ export function SiteFooter({
               <li>
                 <Link href="/blog" className={cn("transition-colors", linkClass)}>
                   Writing
+                </Link>
+              </li>
+              <li>
+                <Link href="/stack" className={cn("transition-colors", linkClass)}>
+                  Stack
                 </Link>
               </li>
               <li>
